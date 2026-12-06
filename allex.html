@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Allex | Gerente Comercial — IASE Instituto</title>
+  <meta name="description" content="Cartão Digital Executivo de Allex — Gerente Comercial do IASE (Instituto de Aprendizagem em Saúde, Educação, Cultura e Esportes). Parcerias, Editais (Lei 13.019/2014) e Tecnologias Imersivas." />
+  <meta property="og:title" content="Allex | Gerente Comercial — IASE Instituto" />
+  <meta property="og:description" content="Contato executivo direto para parcerias institucionais, projetos educacionais e soluções em Realidade Virtual." />
+  <meta property="og:image" content="img/allex.jpg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    img { -webkit-user-drag: none; }
+    .gradient-iase { background: linear-gradient(135deg, #0b132b 0%, #1e3a8a 55%, #0f766e 100%); }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-800 antialiased min-h-screen flex items-center justify-center p-4" oncontextmenu="return false;">
+
+  <main class="w-full max-w-md bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-2xl relative">
+    <!-- Capa Institucional IASE -->
+    <div class="h-36 gradient-iase relative flex items-start justify-between p-5">
+      <div class="flex items-center gap-2.5 bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20">
+        <span class="w-5 h-5 rounded-md bg-teal-500 text-slate-950 font-extrabold text-[10px] flex items-center justify-center">IA</span>
+        <span class="text-[11px] font-extrabold tracking-wider text-white">IASE INSTITUTO</span>
+      </div>
+      <button onclick="document.getElementById('modal-qr').classList.remove('hidden')" class="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white text-xs font-bold px-3.5 py-1.5 rounded-full border border-white/20 flex items-center gap-1.5 transition cursor-pointer" title="Mostrar QR Code">
+        <i class="fa-solid fa-qrcode text-teal-300"></i> QR Code
+      </button>
+    </div>
+
+    <!-- Foto Executiva e Identificação -->
+    <div class="px-6 pb-8 -mt-16 text-center">
+      <div class="relative inline-block">
+        <img src="img/allex.jpg" alt="Allex — Gerente Comercial IASE" onerror="this.src='https://ui-avatars.com/api/?name=Allex&background=1e3a8a&color=fff&size=220'" class="w-32 h-32 rounded-full object-cover border-4 border-white ring-2 ring-teal-600 shadow-xl mx-auto bg-slate-100" />
+        <span class="absolute bottom-1.5 right-1.5 w-5 h-5 bg-emerald-500 border-2 border-white rounded-full" title="Disponível"></span>
+      </div>
+
+      <h1 class="text-2xl font-extrabold text-slate-900 mt-3 tracking-tight">Allex</h1>
+      <p class="text-xs font-extrabold uppercase tracking-widest text-teal-700 mt-0.5">Gerente Comercial • IASE Instituto</p>
+      <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+        Parcerias Institucionais (Lei nº 13.019/2014) • Educação, Saúde, Cultura, Esportes & Realidade Virtual
+      </p>
+
+      <!-- Botões Principais de Contato Executivo -->
+      <div class="mt-6 space-y-3 text-left">
+        <a href="https://wa.me/5561991147424?text=Ol%C3%A1%20Allex!%20Acessei%20seu%20cart%C3%A3o%20digital%20institucional%20do%20IASE%20e%20gostaria%20de%20conversar%20sobre%20parcerias%20e%20projetos." target="_blank" rel="noopener" class="flex items-center justify-between w-full bg-teal-600 hover:bg-teal-700 text-white p-4 rounded-2xl shadow-lg shadow-teal-900/20 transition group">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center">
+              <i class="fa-brands fa-whatsapp text-2xl"></i>
+            </div>
+            <div>
+              <strong class="block text-sm font-extrabold">WhatsApp Executivo</strong>
+              <span class="text-xs text-teal-100">(61) 99114-7424</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-sm opacity-80 group-hover:translate-x-1 transition"></i>
+        </a>
+
+        <a href="mailto:comercial@iase.com.br?subject=Tratativa%20Institucional%20%E2%80%94%20IASE%20Instituto" class="flex items-center justify-between w-full bg-blue-900 hover:bg-blue-950 text-white p-4 rounded-2xl shadow-lg shadow-blue-950/20 transition group">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center">
+              <i class="fa-solid fa-envelope text-lg"></i>
+            </div>
+            <div>
+              <strong class="block text-sm font-extrabold">E-mail Comercial</strong>
+              <span class="text-xs text-blue-200">comercial@iase.com.br</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-sm opacity-80 group-hover:translate-x-1 transition"></i>
+        </a>
+
+        <button onclick="baixarContatoVCF()" class="flex items-center justify-between w-full bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-900 p-3.5 rounded-2xl transition group cursor-pointer">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-800 border border-blue-100 flex items-center justify-center">
+              <i class="fa-solid fa-address-book text-lg"></i>
+            </div>
+            <div class="text-left">
+              <strong class="block text-sm font-bold">Salvar na Agenda do Celular</strong>
+              <span class="text-xs text-slate-500">Adicionar Allex — IASE aos contatos</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-download text-xs text-slate-400 group-hover:text-blue-800 transition"></i>
+        </button>
+      </div>
+
+      <!-- Acesso Rápido ao Ecossistema IASE -->
+      <div class="mt-5 pt-5 border-t border-slate-100">
+        <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">Acesso Institucional Rápido</span>
+        <div class="grid grid-cols-3 gap-2.5">
+          <a href="index.html" class="bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-200 p-3 rounded-2xl flex flex-col items-center justify-center gap-1.5 transition">
+            <i class="fa-solid fa-globe text-blue-800 text-base"></i>
+            <span class="text-[11px] font-bold text-slate-700">Portal IASE</span>
+          </a>
+          <a href="index.html#solucoes-rv" class="bg-slate-50 hover:bg-teal-50 border border-slate-200 hover:border-teal-200 p-3 rounded-2xl flex flex-col items-center justify-center gap-1.5 transition">
+            <i class="fa-solid fa-vr-cardboard text-teal-700 text-base"></i>
+            <span class="text-[11px] font-bold text-slate-700">Soluções RV</span>
+          </a>
+          <a href="index.html#governanca" class="bg-slate-50 hover:bg-slate-100 border border-slate-200 p-3 rounded-2xl flex flex-col items-center justify-center gap-1.5 transition">
+            <i class="fa-solid fa-scale-balanced text-slate-700 text-base"></i>
+            <span class="text-[11px] font-bold text-slate-700">Lei 13.019</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Sede Institucional & Engenharia Web -->
+      <div class="mt-6 pt-5 border-t border-slate-100 text-center space-y-1.5">
+        <p class="text-[11px] text-slate-600 font-medium leading-relaxed">
+          <i class="fa-solid fa-location-dot text-teal-600 mr-1"></i> SAUS, Quadra 01, Bloco M, Sala 901, Edifício Libertas<br/>Asa Sul — Brasília/DF • CEP: 70070-935
+        </p>
+        <p class="text-[11px] text-slate-500">CNPJ: 13.336.096/0001-05 • Fixo: (61) 3142-0862</p>
+        <p class="text-[11px] text-slate-400 pt-2">
+          Cartão Digital & NFC desenvolvido por <a href="https://www.legiaotecnica.com.br" target="_blank" rel="noopener" class="text-blue-800 hover:underline font-bold">Legião Técnica Group</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal QR Code Corporativo -->
+  <div id="modal-qr" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this)this.classList.add('hidden')">
+    <div class="bg-white border border-slate-200 rounded-3xl p-6 max-w-xs w-full text-center space-y-4 shadow-2xl">
+      <div>
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-teal-700">IASE Instituto</span>
+        <h2 class="text-lg font-extrabold text-slate-900">Cartão Digital • Allex</h2>
+      </div>
+      <p class="text-xs text-slate-500">Aponte a câmera do celular para salvar o contato e acessar o portal institucional:</p>
+      <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 inline-block mx-auto">
+        <img id="qr-img" src="" alt="QR Code Cartão Digital Allex — IASE" class="w-48 h-48" />
+      </div>
+      <button onclick="document.getElementById('modal-qr').classList.add('hidden')" class="w-full bg-blue-900 hover:bg-blue-950 text-white font-bold py-2.5 rounded-xl text-sm transition cursor-pointer">Fechar</button>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('qr-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&color=0b132b&data=${encodeURIComponent(window.location.href)}`;
+
+    function baixarContatoVCF() {
+      const vcard = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:IASE;Allex;;;",
+        "FN:Allex — IASE Instituto",
+        "ORG:IASE — Instituto de Aprendizagem em Saúde, Educação, Cultura e Esportes",
+        "TITLE:Gerente Comercial",
+        "TEL;TYPE=CELL,VOICE:+5561991147424",
+        "TEL;TYPE=WORK,VOICE:+556131420862",
+        "EMAIL;TYPE=WORK:comercial@iase.com.br",
+        "ADR;TYPE=WORK:;;SAUS, Quadra 01, Bloco M, Sala 901, Edifício Libertas, Asa Sul;Brasília;DF;70070-935;Brasil",
+        "URL:" + window.location.origin,
+        "END:VCARD"
+      ].join("\n");
+
+      const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Allex_IASE_Instituto.vcf";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('keydown', e => {
+      if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I','J','C','i','j','c'].includes(e.key)) || (e.ctrlKey && ['u','U','s','S'].includes(e.key))) {
+        e.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>
