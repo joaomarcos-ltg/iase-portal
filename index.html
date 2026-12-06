@@ -9,11 +9,24 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    .gradient-hero { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0d9488 100%); }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    input, textarea, select {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+    img { pointer-events: none; -webkit-user-drag: none; }
+    .gradient-hero { background: linear-gradient(135deg, #0b132b 0%, #1e3a8a 52%, #0f766e 100%); }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased">
+<body class="bg-slate-50 text-slate-800 antialiased" oncontextmenu="return false;">
 
   <!-- Barra Superior Institucional -->
   <div class="bg-slate-950 text-slate-300 text-xs border-b border-slate-800">
@@ -23,16 +36,16 @@
         <span class="hidden sm:inline text-slate-600">|</span>
         <span class="hidden sm:inline"><i class="fa-solid fa-building-columns text-teal-400 mr-1.5"></i>CNPJ: 13.336.096/0001-05</span>
         <span class="hidden md:inline text-slate-600">|</span>
-        <span class="hidden md:inline"><i class="fa-solid fa-location-dot text-teal-400 mr-1.5"></i>Brasília/DF</span>
+        <span class="hidden md:inline"><i class="fa-solid fa-location-dot text-teal-400 mr-1.5"></i>Asa Sul • Brasília/DF</span>
       </div>
       <div class="flex items-center gap-3">
-        <span class="text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded text-[11px] font-semibold">
-          <i class="fa-solid fa-flask mr-1"></i>Ambiente de Homologação • Proposta Visual
+        <span class="text-teal-300 bg-teal-500/10 border border-teal-500/30 px-2.5 py-0.5 rounded text-[11px] font-semibold">
+          <i class="fa-solid fa-shield-check mr-1"></i>Ambiente de Homologação • Nova Arquitetura
         </span>
         <div class="flex items-center gap-1 border-l border-slate-700 pl-3 font-semibold">
-          <button onclick="setLang('PT')" id="btn-PT" class="px-1.5 py-0.5 rounded bg-teal-600 text-white text-[11px]">PT</button>
-          <button onclick="setLang('EN')" id="btn-EN" class="px-1.5 py-0.5 rounded hover:bg-slate-800 text-slate-400 text-[11px]">EN</button>
-          <button onclick="setLang('ES')" id="btn-ES" class="px-1.5 py-0.5 rounded hover:bg-slate-800 text-slate-400 text-[11px]">ES</button>
+          <button onclick="setLang('PT')" id="btn-PT" class="px-1.5 py-0.5 rounded bg-teal-600 text-white text-[11px] cursor-pointer">PT</button>
+          <button onclick="setLang('EN')" id="btn-EN" class="px-1.5 py-0.5 rounded hover:bg-slate-800 text-slate-400 text-[11px] cursor-pointer">EN</button>
+          <button onclick="setLang('ES')" id="btn-ES" class="px-1.5 py-0.5 rounded hover:bg-slate-800 text-slate-400 text-[11px] cursor-pointer">ES</button>
         </div>
       </div>
     </div>
@@ -42,27 +55,28 @@
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
       <a href="#" class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-800 to-teal-600 flex items-center justify-center text-white font-extrabold text-xl shadow-md">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-900 to-teal-600 flex items-center justify-center text-white font-extrabold text-xl shadow-md">
           IA
         </div>
         <div>
           <span class="block text-xl font-extrabold tracking-tight text-slate-900 leading-none">IASE</span>
-          <span class="block text-[11px] font-semibold tracking-widest uppercase text-teal-700 mt-1">Instituto</span>
+          <span class="block text-[11px] font-bold tracking-widest uppercase text-teal-700 mt-1">Instituto</span>
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-700">
-        <a href="#quem-somos" class="hover:text-blue-700 transition">Quem Somos</a>
-        <a href="#eixos" class="hover:text-blue-700 transition">8 Eixos</a>
-        <a href="#projetos" class="hover:text-blue-700 transition">Projetos</a>
-        <a href="#solucoes-rv" class="hover:text-blue-700 transition">Tecnologia & RV</a>
-        <a href="#governanca" class="hover:text-blue-700 transition">Governança & Editais</a>
-        <a href="#parceiros" class="hover:text-blue-700 transition">Parceiros</a>
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-700">
+        <a href="#quem-somos" class="hover:text-blue-800 transition">Quem Somos</a>
+        <a href="#eixos" class="hover:text-blue-800 transition">8 Eixos</a>
+        <a href="#projetos" class="hover:text-blue-800 transition">Projetos</a>
+        <a href="#solucoes-rv" class="hover:text-blue-800 transition">Realidade Virtual</a>
+        <a href="#trajetoria" class="hover:text-blue-800 transition">Trajetória</a>
+        <a href="#governanca" class="hover:text-blue-800 transition">Governança</a>
+        <a href="#parceiros" class="hover:text-blue-800 transition">Parceiros</a>
       </nav>
 
       <div class="flex items-center gap-3">
         <a href="#governanca" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
-          <i class="fa-solid fa-file-shield text-blue-700"></i> Transparência
+          <i class="fa-solid fa-file-shield text-blue-800"></i> Transparência
         </a>
         <a href="#contato" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold shadow-sm transition">
           Propor Parceria <i class="fa-solid fa-arrow-right"></i>
@@ -73,7 +87,7 @@
 
   <!-- Hero Section -->
   <section class="gradient-hero text-white relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 grid lg:grid-cols-12 gap-12 items-center">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-12 gap-12 items-center">
       <div class="lg:col-span-7 space-y-6">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-teal-200 text-xs font-semibold">
           <i class="fa-solid fa-sparkles"></i>
@@ -83,11 +97,11 @@
           Aprender nunca foi tão imersivo. Experiências que transformam futuros.
         </h1>
         <p id="hero-desc" class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
-          Nascido da trajetória do Instituto Eva Herz (2011), o <strong>IASE</strong> desenvolve políticas públicas, projetos educacionais e soluções em Realidade Virtual e Aumentada em parceria com instituições federais, estados e municípios em todo o Brasil.
+          Nascido da trajetória do Instituto Eva Herz (2011), o <strong>IASE</strong> desenvolve políticas públicas, projetos educacionais e soluções em Realidade Virtual e Aumentada em cooperação com institutos federais, estados e municípios em todo o Brasil.
         </p>
         <div class="pt-2 flex flex-wrap gap-4">
           <a href="#projetos" class="px-6 py-3.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-sm shadow-lg transition">
-            Conhecer Projetos e Iniciativas
+            Explorar Projetos e Iniciativas
           </a>
           <a href="#governanca" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm transition">
             Portal da Transparência (Lei 13.019)
@@ -95,41 +109,37 @@
         </div>
       </div>
 
-      <!-- Card Destaque Programa Impulsiona -->
-      <div class="lg:col-span-5">
-        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-teal-300">Programa em Destaque</span>
-            <span class="px-2.5 py-1 rounded-md bg-teal-500/20 text-teal-200 text-xs font-semibold">BNCC & Inovação</span>
+      <!-- Card Visual + Programa Impulsiona -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="rounded-2xl overflow-hidden border border-white/20 shadow-2xl relative h-56 sm:h-64">
+          <img src="https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=900&q=80" alt="Educação Imersiva e Realidade Virtual IASE" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent flex items-end p-5">
+            <div>
+              <span class="px-2.5 py-1 rounded bg-teal-500 text-slate-950 text-[11px] font-extrabold uppercase">Tecnologia Educacional</span>
+              <p class="text-white font-bold text-sm mt-1.5">Ambientes Imersivos & Metodologias Ativas Alinhadas à BNCC</p>
+            </div>
           </div>
-          <h2 class="text-2xl font-extrabold text-white">Programa Impulsiona</h2>
-          <p class="text-sm text-slate-200 leading-relaxed">
-            Aprendizagem, trabalho e empreendedorismo estruturados em <strong>8 Eixos Estratégicos</strong> para conectar estudantes, educadores e territórios às novas oportunidades produtivas.
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 shadow-xl">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-300">Programa Estruturante</span>
+            <span class="px-2.5 py-0.5 rounded-md bg-teal-500/20 text-teal-200 text-xs font-semibold">8 Eixos</span>
+          </div>
+          <h2 class="text-xl font-extrabold text-white">Programa Impulsiona</h2>
+          <p class="text-xs sm:text-sm text-slate-200 mt-1.5 leading-relaxed">
+            Aprendizagem, trabalho e empreendedorismo para conectar estudantes, educadores e territórios às novas oportunidades produtivas.
           </p>
-          <div class="grid grid-cols-3 gap-3 pt-2 border-t border-white/15 text-center">
-            <div>
-              <span class="block text-2xl font-extrabold text-teal-300">+14</span>
-              <span class="text-[11px] text-slate-300">Anos de História</span>
-            </div>
-            <div>
-              <span class="block text-2xl font-extrabold text-teal-300">8 Eixos</span>
-              <span class="text-[11px] text-slate-300">Metodológicos</span>
-            </div>
-            <div>
-              <span class="block text-2xl font-extrabold text-teal-300">100%</span>
-              <span class="text-[11px] text-slate-300">Alinhado à BNCC</span>
-            </div>
-          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Quem Somos & Missão -->
+  <!-- Quem Somos, Missão e O Que Fazemos -->
   <section id="quem-somos" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid md:grid-cols-3 gap-8">
-      <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
-        <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-xl mb-5">
+      <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-800 flex items-center justify-center text-xl mb-5">
           <i class="fa-solid fa-landmark"></i>
         </div>
         <h3 class="text-xl font-bold text-slate-900 mb-3">Quem Somos</h3>
@@ -138,7 +148,7 @@
         </p>
       </div>
 
-      <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+      <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
         <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center text-xl mb-5">
           <i class="fa-solid fa-bullseye"></i>
         </div>
@@ -148,7 +158,7 @@
         </p>
       </div>
 
-      <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+      <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
         <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center text-xl mb-5">
           <i class="fa-solid fa-seedling"></i>
         </div>
@@ -164,128 +174,265 @@
   <section id="eixos" class="py-20 bg-slate-900 text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-14">
-        <span class="text-xs font-bold uppercase tracking-widest text-teal-400">Metodologia Integrada</span>
+        <span class="text-xs font-bold uppercase tracking-widest text-teal-400">Arquitetura Metodológica</span>
         <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">8 Eixos da Aprendizagem às Oportunidades</h2>
         <p class="text-slate-400 text-sm sm:text-base mt-3">
-          Estrutura pedagógica e operacional completa para implantação em redes de ensino, institutos e programas sociais.
+          Jornada pedagógica e operacional completa para implantação em redes públicas de ensino, institutos federais e programas sociais.
         </p>
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <div class="bg-slate-800/80 border border-slate-700 p-6 rounded-2xl hover:border-teal-500 transition">
-          <span class="text-xs font-extrabold text-teal-400">EIXO I</span>
-          <h3 class="font-bold text-base mt-1">Diagnóstico e Mobilização Territorial</h3>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-extrabold text-teal-400">EIXO I</span>
+            <i class="fa-solid fa-location-crosshairs text-teal-400/70"></i>
+          </div>
+          <h3 class="font-bold text-base">Diagnóstico e Mobilização Territorial</h3>
+          <p class="text-xs text-slate-400 mt-2">Mapeamento socioeducacional e engajamento das redes locais.</p>
         </div>
+
         <div class="bg-slate-800/80 border border-slate-700 p-6 rounded-2xl hover:border-teal-500 transition">
-          <span class="text-xs font-extrabold text-teal-400">EIXO II</span>
-          <h3 class="font-bold text-base mt-1">Formação para o Mundo do Trabalho</h3>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-extrabold text-teal-400">EIXO II</span>
+            <i class="fa-solid fa-briefcase text-teal-400/70"></i>
+          </div>
+          <h3 class="font-bold text-base">Formação para o Mundo do Trabalho</h3>
+          <p class="text-xs text-slate-400 mt-2">Qualificação técnica e competências socioemocionais para jovens.</p>
         </div>
+
         <div class="bg-slate-800/80 border border-slate-700 p-6 rounded-2xl hover:border-teal-500 transition">
-          <span class="text-xs font-extrabold text-teal-400">EIXO III</span>
-          <h3 class="font-bold text-base mt-1">Educação Empreendedora e Financeira</h3>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-extrabold text-teal-400">EIXO III</span>
+            <i class="fa-solid fa-coins text-teal-400/70"></i>
+          </div>
+          <h3 class="font-bold text-base">Educação Empreendedora e Financeira</h3>
+          <p class="text-xs text-slate-400 mt-2">Planejamento, protagonismo juvenil e cultura de inovação.</p>
         </div>
+
         <div class="bg-slate-800/80 border border-slate-700 p-6 rounded-2xl hover:border-teal-500 transition">
-          <span class="text-xs font-extrabold text-teal-400">EIXO IV</span>
-          <h3 class="font-bold text-base mt-1">Aprendizagem Aplicada e Vivências Produtivas</h3>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-extrabold text-teal-400">EIXO IV</span>
+            <i class="fa-solid fa-gears text-teal-400/70"></i>
+          </div>
+          <h3 class="font-bold text-base">Aprendizagem Aplicada e Vivências Produtivas</h3>
+          <p class="text-xs text-slate-400 mt-2">Oficinas práticas e resolução de desafios reais do território.</p>
         </div>
+
         <div class="bg-slate-800/80 border border-slate-700 p-6 rounded-2xl hover:border-teal-500 transition">
-          <span class="text-xs font-extrabold text-teal-400">EIXO V</span>
-          <h3 class="font-bold text-base mt-1">Materiais Didáticos, Inovação e Tecnologias</h3>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-extrabold text-teal-400">EIXO V</span>
+            <i class="fa-solid fa-vr-cardboard text-teal-400/70"></i>
+          </div>
+          <h3 class="font-bold text-base">Materiais Didáticos, Inovação e Tecnologias</h3>
+          <p class="text-xs text-slate-400 mt-2">Guias impressos, Realidade Virtual, impressão 3D e plataformas digitais.</p>
         </div>
+
         <div class="bg-slate-800/80 border border-slate-700 p-6 rounded-2xl hover:border-teal-500 transition">
-          <span class="text-xs font-extrabold text-teal-400">EIXO VI</span>
-          <h3 class="font-bold text-base mt-1">Articulação Institucional e Desenvolvimento</h3>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-extrabold text-teal-400">EIXO VI</span>
+            <i class="fa-solid fa-diagram-project text-teal-400/70"></i>
+          </div>
+          <h3 class="font-bold text-base">Articulação Institucional e Desenvolvimento</h3>
+          <p class="text-xs text-slate-400 mt-2">Alianças estratégicas com universidades, fundações e setor público.</p>
         </div>
+
         <div class="bg-slate-800/80 border border-slate-700 p-6 rounded-2xl hover:border-teal-500 transition">
-          <span class="text-xs font-extrabold text-teal-400">EIXO VII</span>
-          <h3 class="font-bold text-base mt-1">Orientação, Mentoria e Inclusão Produtiva</h3>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-extrabold text-teal-400">EIXO VII</span>
+            <i class="fa-solid fa-users-gear text-teal-400/70"></i>
+          </div>
+          <h3 class="font-bold text-base">Orientação, Mentoria e Inclusão Produtiva</h3>
+          <p class="text-xs text-slate-400 mt-2">Acompanhamento individualizado e conexão com oportunidades reais.</p>
         </div>
+
         <div class="bg-slate-800/80 border border-slate-700 p-6 rounded-2xl hover:border-teal-500 transition">
-          <span class="text-xs font-extrabold text-teal-400">EIXO VIII</span>
-          <h3 class="font-bold text-base mt-1">Gestão, Monitoramento e Avaliação</h3>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-extrabold text-teal-400">EIXO VIII</span>
+            <i class="fa-solid fa-chart-line text-teal-400/70"></i>
+          </div>
+          <h3 class="font-bold text-base">Gestão, Monitoramento e Avaliação</h3>
+          <p class="text-xs text-slate-400 mt-2">Indicadores de impacto, relatórios técnicos e prestação de contas.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Projetos e Iniciativas -->
+  <!-- Projetos e Iniciativas (Com Imagens e Modais Detalhados) -->
   <section id="projetos" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="max-w-3xl mb-12">
-      <span class="text-xs font-bold uppercase tracking-widest text-blue-700">Portfólio Institucional</span>
-      <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Projetos e Iniciativas</h2>
-      <p class="text-slate-600 text-sm sm:text-base mt-2">
-        Iniciativas que integram educação, tecnologia e inovação social para gerar impacto mensurável em diferentes áreas do conhecimento.
-      </p>
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-blue-800">Portfólio Institucional</span>
+        <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Projetos e Iniciativas</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2">
+          Clique em qualquer iniciativa para visualizar os detalhes metodológicos, público-alvo e entregas pedagógicas.
+        </p>
+      </div>
     </div>
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+      <!-- Projeto 1 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-lg transition">
         <div>
-          <span class="inline-block px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold mb-3">Autonomia</span>
-          <h3 class="font-bold text-slate-900 mb-2">Educação Financeira</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">Metodologias com livros, jogos e vivências que estimulam planejamento responsável e autonomia juvenil.</p>
+          <div class="h-40 overflow-hidden bg-slate-200">
+            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80" alt="Educação Financeira" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-5">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-bold mb-2">Autonomia</span>
+            <h3 class="font-bold text-slate-900 mb-2">Educação Financeira</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Metodologias com livros, jogos e vivências que estimulam autonomia e planejamento responsável.</p>
+          </div>
+        </div>
+        <div class="px-5 pb-5">
+          <button onclick="openProject('financeira')" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-blue-800 hover:text-white text-slate-800 text-xs font-bold transition cursor-pointer">
+            Ver Detalhes do Projeto <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+          </button>
         </div>
       </div>
 
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+      <!-- Projeto 2 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-lg transition">
         <div>
-          <span class="inline-block px-2.5 py-1 rounded-md bg-rose-50 text-rose-700 text-xs font-bold mb-3">Saúde & Cidadania</span>
-          <h3 class="font-bold text-slate-900 mb-2">Prevenir, Conscientizar e Atuar</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">Unidade móvel com oficinas, jogos e realidade aumentada nas escolas para ciência prática e prevenção ao Aedes aegypti.</p>
+          <div class="h-40 overflow-hidden bg-slate-200">
+            <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80" alt="Prevenir Conscientizar e Atuar" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-5">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-rose-50 text-rose-700 text-[11px] font-bold mb-2">Saúde & Cidadania</span>
+            <h3 class="font-bold text-slate-900 mb-2">Prevenir, Conscientizar e Atuar</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Unidade móvel com oficinas, jogos e realidade aumentada nas escolas para prevenção ao Aedes aegypti.</p>
+          </div>
+        </div>
+        <div class="px-5 pb-5">
+          <button onclick="openProject('prevenir')" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-blue-800 hover:text-white text-slate-800 text-xs font-bold transition cursor-pointer">
+            Ver Detalhes do Projeto <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+          </button>
         </div>
       </div>
 
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+      <!-- Projeto 3 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-lg transition">
         <div>
-          <span class="inline-block px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 text-xs font-bold mb-3">Infância & BNCC</span>
-          <h3 class="font-bold text-slate-900 mb-2">Brincar e Aprender</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">Ciência na infância de forma lúdica e investigativa, estimulando pensamento científico, curiosidade e criatividade.</p>
+          <div class="h-40 overflow-hidden bg-slate-200">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=80" alt="Brincar e Aprender" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-5">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-700 text-[11px] font-bold mb-2">Infância & BNCC</span>
+            <h3 class="font-bold text-slate-900 mb-2">Brincar e Aprender</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Ciência na infância de forma lúdica e investigativa, alinhada à BNCC para estimular curiosidade.</p>
+          </div>
+        </div>
+        <div class="px-5 pb-5">
+          <button onclick="openProject('brincar')" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-blue-800 hover:text-white text-slate-800 text-xs font-bold transition cursor-pointer">
+            Ver Detalhes do Projeto <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+          </button>
         </div>
       </div>
 
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+      <!-- Projeto 4 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-lg transition">
         <div>
-          <span class="inline-block px-2.5 py-1 rounded-md bg-sky-50 text-sky-700 text-xs font-bold mb-3">Mobilidade</span>
-          <h3 class="font-bold text-slate-900 mb-2">Sinal Verde & Educar para Circular</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">Programas educativos de cidadania, segurança no trânsito e mobilidade urbana com atividades pedagógicas.</p>
+          <div class="h-40 overflow-hidden bg-slate-200">
+            <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=600&q=80" alt="Sinal Verde" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-5">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-sky-50 text-sky-700 text-[11px] font-bold mb-2">Trânsito & Cidadania</span>
+            <h3 class="font-bold text-slate-900 mb-2">Sinal Verde</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Educação para o trânsito desde a infância com materiais pedagógicos interativos e vivências práticas.</p>
+          </div>
+        </div>
+        <div class="px-5 pb-5">
+          <button onclick="openProject('sinalverde')" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-blue-800 hover:text-white text-slate-800 text-xs font-bold transition cursor-pointer">
+            Ver Detalhes do Projeto <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+          </button>
         </div>
       </div>
 
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+      <!-- Projeto 5 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-lg transition">
         <div>
-          <span class="inline-block px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 text-xs font-bold mb-3">Cultura Maker</span>
-          <h3 class="font-bold text-slate-900 mb-2">Educação 3D</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">Formação de professores em impressão 3D aplicada ao desenvolvimento de projetos interdisciplinares.</p>
+          <div class="h-40 overflow-hidden bg-slate-200">
+            <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=600&q=80" alt="Educação 3D" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-5">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-bold mb-2">Cultura Maker</span>
+            <h3 class="font-bold text-slate-900 mb-2">Educação 3D</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Capacitação de professores em modelagem e impressão 3D aplicada a projetos interdisciplinares.</p>
+          </div>
+        </div>
+        <div class="px-5 pb-5">
+          <button onclick="openProject('educacao3d')" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-blue-800 hover:text-white text-slate-800 text-xs font-bold transition cursor-pointer">
+            Ver Detalhes do Projeto <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+          </button>
         </div>
       </div>
 
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+      <!-- Projeto 6 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-lg transition">
         <div>
-          <span class="inline-block px-2.5 py-1 rounded-md bg-teal-50 text-teal-700 text-xs font-bold mb-3">Imersão</span>
-          <h3 class="font-bold text-slate-900 mb-2">Realidade Virtual e Aumentada</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">Experiências imersivas ligadas à cidadania, educação para o trânsito, cultura, ciência e turismo pedagógico.</p>
+          <div class="h-40 overflow-hidden bg-slate-200">
+            <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=600&q=80" alt="Educar para Circular" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-5">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-cyan-50 text-cyan-700 text-[11px] font-bold mb-2">Mobilidade Urbana</span>
+            <h3 class="font-bold text-slate-900 mb-2">Educar para Circular</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Programa educativo de convivência, segurança viária e responsabilidade cidadã nas escolas.</p>
+          </div>
+        </div>
+        <div class="px-5 pb-5">
+          <button onclick="openProject('circular')" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-blue-800 hover:text-white text-slate-800 text-xs font-bold transition cursor-pointer">
+            Ver Detalhes do Projeto <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+          </button>
         </div>
       </div>
 
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between sm:col-span-2">
+      <!-- Projeto 7 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-lg transition">
         <div>
-          <span class="inline-block px-2.5 py-1 rounded-md bg-orange-50 text-orange-700 text-xs font-bold mb-3">Diversidade & Patrimônio</span>
-          <h3 class="font-bold text-slate-900 mb-2">Saberes Culturais Indígenas</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">Valorização das culturas e modos de vida dos povos indígenas, promovendo fortalecimento comunitário e práticas pedagógicas construídas em diálogo com as comunidades.</p>
+          <div class="h-40 overflow-hidden bg-slate-200">
+            <img src="https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?auto=format&fit=crop&w=600&q=80" alt="Realidade Virtual e Aumentada" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-5">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-teal-50 text-teal-700 text-[11px] font-bold mb-2">Imersão Digital</span>
+            <h3 class="font-bold text-slate-900 mb-2">Realidade Virtual e Aumentada</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Experiências imersivas em cidadania, trânsito, cultura, ciência e turismo pedagógico.</p>
+          </div>
+        </div>
+        <div class="px-5 pb-5">
+          <button onclick="openProject('rv')" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-blue-800 hover:text-white text-slate-800 text-xs font-bold transition cursor-pointer">
+            Ver Detalhes do Projeto <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Projeto 8 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-lg transition">
+        <div>
+          <div class="h-40 overflow-hidden bg-slate-200">
+            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80" alt="Saberes Culturais Indígenas" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-5">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-orange-50 text-orange-700 text-[11px] font-bold mb-2">Patrimônio & Cultura</span>
+            <h3 class="font-bold text-slate-900 mb-2">Saberes Culturais Indígenas</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Valorização das culturas e modos de vida indígenas com práticas construídas em diálogo comunitário.</p>
+          </div>
+        </div>
+        <div class="px-5 pb-5">
+          <button onclick="openProject('indigenas')" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-blue-800 hover:text-white text-slate-800 text-xs font-bold transition cursor-pointer">
+            Ver Detalhes do Projeto <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+          </button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Solução Integrada de Realidade Virtual (Área Técnica Organizada) -->
+  <!-- Solução Integrada de Realidade Virtual (Catálogo Técnico) -->
   <section id="solucoes-rv" class="py-20 bg-slate-100 border-y border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-teal-700">Catálogo Técnico & Licitações</span>
-          <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Solução Integrada de Realidade Virtual</h2>
+          <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Solução Integrada de Realidade Virtual para Educação</h2>
           <p class="text-slate-600 text-sm mt-2 max-w-2xl">
-            Especificações técnicas padronizadas para termos de referência, convênios e projetos educacionais.
+            Tecnologia imersiva, conteúdos educacionais personalizados e formação continuada reunidos para termos de referência e convênios.
           </p>
         </div>
         <a href="#contato" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
@@ -294,48 +441,60 @@
       </div>
 
       <div class="grid lg:grid-cols-3 gap-6">
-        <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold">Hardware Homologado</span>
-            <i class="fa-solid fa-vr-cardboard text-blue-700 text-xl"></i>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="h-44 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1617802690992-15d93263d3a9?auto=format&fit=crop&w=700&q=80" alt="Kit Realidade Virtual Educacional" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-6">
+              <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-800 text-xs font-bold">Hardware Homologado</span>
+              <h3 class="text-lg font-bold text-slate-900 mt-3">Kit de Realidade Virtual Educacional</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                36 óculos de Realidade Virtual, gabinete de armazenamento e recarga simultânea para 36 equipamentos, notebook/Chromebook e roteador dedicado. Homologação Anatel e garantia de 12 meses.
+              </p>
+            </div>
           </div>
-          <h3 class="text-lg font-bold text-slate-900">Kit de Realidade Virtual Educacional</h3>
-          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-            36 óculos de Realidade Virtual, gabinete de armazenamento e recarga simultânea para 36 equipamentos, notebook/Chromebook e roteador dedicado. Homologação Anatel e garantia de 12 meses.
-          </p>
-          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
-            <span class="text-xs text-slate-500">Valor de Referência</span>
+          <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs text-slate-500 font-semibold">Valor Unitário do Kit</span>
             <span class="text-base font-extrabold text-slate-900">R$ 249.000,00</span>
           </div>
         </div>
 
-        <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-3 py-1 rounded-full bg-teal-50 text-teal-700 text-xs font-bold">Conteúdo & MDM</span>
-            <i class="fa-solid fa-book-open text-teal-700 text-xl"></i>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="h-44 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=700&q=80" alt="Guia do Navegador e Conteúdo Educacional" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-6">
+              <span class="px-3 py-1 rounded-full bg-teal-50 text-teal-700 text-xs font-bold">Guia do Navegador & MDM</span>
+              <h3 class="text-lg font-bold text-slate-900 mt-3">Conteúdo & Materiais Didáticos</h3>
+              <ul class="text-xs text-slate-600 mt-3 space-y-2.5">
+                <li class="flex justify-between border-b border-slate-100 pb-1.5"><span>Material de Contextualização (Impresso):</span> <strong>R$ 499,00</strong></li>
+                <li class="flex justify-between border-b border-slate-100 pb-1.5"><span>Material Projetos e Aplicações:</span> <strong>R$ 419,00</strong></li>
+                <li class="flex justify-between"><span>Licença Conteúdo Imersivo + MDM:</span> <strong>R$ 1.980,00</strong></li>
+              </ul>
+            </div>
           </div>
-          <h3 class="text-lg font-bold text-slate-900">Materiais Didáticos & Licenciamento</h3>
-          <ul class="text-xs text-slate-600 mt-3 space-y-2">
-            <li class="flex justify-between"><span>Material de Contextualização (Impresso):</span> <strong>R$ 499,00</strong></li>
-            <li class="flex justify-between"><span>Material Projetos e Aplicações:</span> <strong>R$ 419,00</strong></li>
-            <li class="flex justify-between"><span>Licença Conteúdo Imersivo + MDM:</span> <strong>R$ 1.980,00</strong></li>
-          </ul>
-          <div class="mt-5 pt-4 border-t border-slate-100 text-[11px] text-slate-500">
-            Personalizável conforme matriz curricular do projeto.
+          <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 text-[11px] text-slate-500 font-medium">
+            Capítulos personalizados conforme projeto pedagógico.
           </div>
         </div>
 
-        <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">Capacitação Docente</span>
-            <i class="fa-solid fa-chalkboard-user text-indigo-700 text-xl"></i>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="h-44 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=700&q=80" alt="Formação e Implantação Docente" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-6">
+              <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">Formação & Suporte</span>
+              <h3 class="text-lg font-bold text-slate-900 mt-3">Treinamento e Suporte à Implantação</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                Capacitação presencial e continuada para docentes, com orientações metodológicas para utilização dos recursos de Realidade Virtual e integração às práticas em sala de aula.
+              </p>
+            </div>
           </div>
-          <h3 class="text-lg font-bold text-slate-900">Treinamento e Suporte à Implantação</h3>
-          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-            Formação continuada e suporte técnico-pedagógico para professores integrarem os recursos de Realidade Virtual às práticas de ensino e aprendizagem.
-          </p>
-          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
-            <span class="text-xs text-slate-500">Valor Unitário</span>
+          <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs text-slate-500 font-semibold">Valor Unitário</span>
             <span class="text-base font-extrabold text-slate-900">R$ 2.899,00</span>
           </div>
         </div>
@@ -343,8 +502,38 @@
     </div>
   </section>
 
+  <!-- Nossa Trajetória em Movimento -->
+  <section id="trajetoria" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-white rounded-3xl border border-slate-200 p-8 sm:p-12 shadow-sm grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-teal-700">Legado & Evolução Institucional</span>
+        <h2 class="text-3xl font-extrabold text-slate-900">Nossa Trajetória em Movimento</h2>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          O <strong>IASE</strong> nasce da sólida trajetória do <strong>Instituto Eva Herz</strong>, criado em <strong>2011</strong>, com projetos que ampliaram o acesso à cultura, à leitura e à formação de crianças, jovens e educadores em todo o Brasil.
+        </p>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Hoje, consolidado como Organização da Sociedade Civil (OSC) alinhada ao Marco Regulatório (Lei nº 13.019/2014), o Instituto expandiu sua atuação para tecnologias imersivas, cultura maker, saúde preventiva e desenvolvimento territorial sustentável.
+        </p>
+      </div>
+      <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+          <span class="text-2xl font-extrabold text-blue-800">2011</span>
+          <p class="text-xs text-slate-600 mt-1 font-medium">Fundação e início dos projetos culturais e educacionais (Instituto Eva Herz).</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+          <span class="text-2xl font-extrabold text-teal-700">Lei 13.019</span>
+          <p class="text-xs text-slate-600 mt-1 font-medium">Governança estruturada para termos de fomento, colaboração e editais públicos.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 col-span-2">
+          <span class="text-lg font-extrabold text-slate-900">Atuação Nacional</span>
+          <p class="text-xs text-slate-600 mt-1 font-medium">Sede administrativa em Brasília/DF com parcerias estratégicas junto a Institutos Federais e Fundações de Apoio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Governança e Transparência (Lei 13.019/2014) -->
-  <section id="governanca" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section id="governanca" class="pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="bg-gradient-to-br from-slate-900 to-blue-950 rounded-3xl p-8 sm:p-12 text-white shadow-xl">
       <div class="grid lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-7 space-y-4">
@@ -353,26 +542,26 @@
           </span>
           <h2 class="text-3xl font-extrabold">Governança, Editais e Transparência Pública</h2>
           <p class="text-slate-300 text-sm leading-relaxed">
-            Atuamos com integridade, responsabilidade e boas práticas de governança, assegurando acesso público irrestrito às informações institucionais, prestações de contas, estatuto e chamamentos públicos.
+            Atuamos com integridade, responsabilidade e boas práticas de governança, assegurando acesso público às informações institucionais, prestações de contas, estatuto e chamamentos públicos.
           </p>
         </div>
         <div class="lg:col-span-5 grid sm:grid-cols-2 gap-3">
-          <a href="#contato" class="p-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition">
+          <button onclick="openLegal('estatuto')" class="text-left p-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition cursor-pointer">
             <i class="fa-solid fa-file-contract text-teal-400 text-lg mb-2"></i>
             <span class="block font-bold text-sm">Estatuto & Atas</span>
             <span class="text-[11px] text-slate-300">Documentos constitutivos</span>
-          </a>
-          <a href="#contato" class="p-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition">
+          </button>
+          <button onclick="openLegal('editais')" class="text-left p-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition cursor-pointer">
             <i class="fa-solid fa-bullhorn text-teal-400 text-lg mb-2"></i>
             <span class="block font-bold text-sm">Editais & Chamadas</span>
             <span class="text-[11px] text-slate-300">Seleções e parcerias</span>
-          </a>
-          <a href="#contato" class="p-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition">
+          </button>
+          <button onclick="openLegal('contas')" class="text-left p-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition cursor-pointer">
             <i class="fa-solid fa-chart-pie text-teal-400 text-lg mb-2"></i>
             <span class="block font-bold text-sm">Relatórios & Balanços</span>
             <span class="text-[11px] text-slate-300">Prestação de contas anual</span>
-          </a>
-          <button onclick="openModal('privacidade')" class="text-left p-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition cursor-pointer">
+          </button>
+          <button onclick="openLegal('privacidade')" class="text-left p-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition cursor-pointer">
             <i class="fa-solid fa-user-lock text-teal-400 text-lg mb-2"></i>
             <span class="block font-bold text-sm">Conformidade LGPD</span>
             <span class="text-[11px] text-slate-300">Política de dados auditada</span>
@@ -389,21 +578,45 @@
       <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Nossos Parceiros</h2>
     </div>
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
-      <div class="p-5 bg-white rounded-xl border border-slate-200 font-bold text-xs text-slate-700">Instituto Federal de São Paulo (IFSP)</div>
-      <div class="p-5 bg-white rounded-xl border border-slate-200 font-bold text-xs text-slate-700">UNILAB • Integração Internacional</div>
-      <div class="p-5 bg-white rounded-xl border border-slate-200 font-bold text-xs text-slate-700">Instituto Federal do Espírito Santo (IFES)</div>
-      <div class="p-5 bg-white rounded-xl border border-slate-200 font-bold text-xs text-slate-700">FACTO • Apoio à Ciência e Tecnologia</div>
-      <div class="p-5 bg-white rounded-xl border border-slate-200 font-bold text-xs text-slate-700">FUNARBE • Fundação Arthur Bernardes</div>
-      <div class="p-5 bg-white rounded-xl border border-slate-200 font-bold text-xs text-slate-700">Sisttech Tecnologia Educacional</div>
-      <div class="p-5 bg-white rounded-xl border border-slate-200 font-bold text-xs text-slate-700">Casa das Letras</div>
-      <div class="p-5 bg-white rounded-xl border border-slate-200 font-bold text-xs text-slate-700">Fênix Editorial</div>
+      <div class="p-5 bg-white rounded-xl border border-slate-200 font-bold text-xs text-slate-700 flex flex-col items-center justify-center gap-2">
+        <i class="fa-solid fa-building-columns text-blue-800 text-lg"></i>
+        <span>Instituto Federal de São Paulo (IFSP)</span>
+      </div>
+      <div class="p-5 bg-white rounded-xl border border-slate-200 font-bold text-xs text-slate-700 flex flex-col items-center justify-center gap-2">
+        <i class="fa-solid fa-graduation-cap text-teal-700 text-lg"></i>
+        <span>UNILAB • Integração Internacional</span>
+      </div>
+      <div class="p-5 bg-white rounded-xl border border-slate-200 font-bold text-xs text-slate-700 flex flex-col items-center justify-center gap-2">
+        <i class="fa-solid fa-building-columns text-blue-800 text-lg"></i>
+        <span>Instituto Federal do Espírito Santo (IFES)</span>
+      </div>
+      <div class="p-5 bg-white rounded-xl border border-slate-200 font-bold text-xs text-slate-700 flex flex-col items-center justify-center gap-2">
+        <i class="fa-solid fa-atom text-indigo-700 text-lg"></i>
+        <span>FACTO • Apoio à Ciência e Tecnologia</span>
+      </div>
+      <div class="p-5 bg-white rounded-xl border border-slate-200 font-bold text-xs text-slate-700 flex flex-col items-center justify-center gap-2">
+        <i class="fa-solid fa-award text-emerald-700 text-lg"></i>
+        <span>FUNARBE • Fundação Arthur Bernardes</span>
+      </div>
+      <div class="p-5 bg-white rounded-xl border border-slate-200 font-bold text-xs text-slate-700 flex flex-col items-center justify-center gap-2">
+        <i class="fa-solid fa-microchip text-blue-800 text-lg"></i>
+        <span>Sisttech Tecnologia Educacional</span>
+      </div>
+      <div class="p-5 bg-white rounded-xl border border-slate-200 font-bold text-xs text-slate-700 flex flex-col items-center justify-center gap-2">
+        <i class="fa-solid fa-book text-amber-700 text-lg"></i>
+        <span>Casa das Letras</span>
+      </div>
+      <div class="p-5 bg-white rounded-xl border border-slate-200 font-bold text-xs text-slate-700 flex flex-col items-center justify-center gap-2">
+        <i class="fa-solid fa-feather-pointed text-rose-700 text-lg"></i>
+        <span>Fênix Editorial</span>
+      </div>
     </div>
   </section>
 
   <!-- Rodapé & Contato -->
   <footer id="contato" class="bg-slate-950 text-slate-300 pt-16 pb-10 border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-10 pb-12 border-b border-slate-800">
-      <div class="space-y-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+      <div class="lg:col-span-4 space-y-3">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-lg bg-teal-600 flex items-center justify-center text-white font-extrabold">IA</div>
           <span class="text-lg font-extrabold text-white">IASE INSTITUTO</span>
@@ -413,49 +626,65 @@
           Organização da Sociedade Civil (OSC) conforme Lei nº 13.019/2014.<br/>
           <strong>CNPJ:</strong> 13.336.096/0001-05
         </p>
+        <div class="pt-2 space-y-1.5 text-xs">
+          <p><i class="fa-solid fa-location-dot text-teal-400 mr-2"></i>SAUS, Quadra 01, Bloco M, Sala 901, Edifício Libertas, Asa Sul — Brasília/DF • CEP: 70070-935</p>
+          <p><i class="fa-solid fa-phone text-teal-400 mr-2"></i>+55 (61) 3142-0862</p>
+          <p><i class="fa-solid fa-envelope text-teal-400 mr-2"></i>consulta@iasebr.org | contato@iasebr.org</p>
+        </div>
       </div>
 
-      <div class="space-y-2 text-xs">
-        <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Sede Administrativa & Contato</h4>
-        <p><i class="fa-solid fa-location-dot text-teal-400 mr-2"></i>SAUS, Quadra 01, Bloco M, Sala 901, Edifício Libertas, Asa Sul — Brasília/DF • CEP: 70070-935</p>
-        <p><i class="fa-solid fa-phone text-teal-400 mr-2"></i>+55 (61) 3142-0862</p>
-        <p><i class="fa-solid fa-envelope text-teal-400 mr-2"></i>consulta@iasebr.org | contato@iasebr.org</p>
-      </div>
-
-      <div class="space-y-3 text-xs">
-        <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Chamada para Parcerias e Voluntariado</h4>
-        <p class="text-slate-400">Tem interesse em colaborar com projetos transformadores ou firmar termos de fomento?</p>
-        <a href="mailto:contato@iasebr.org?subject=Proposta%20de%20Parceria%20-%20IASE" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold transition">
-          <i class="fa-solid fa-handshake"></i> Propor uma Parceria
-        </a>
+      <!-- Formulário de Parceria -->
+      <div class="lg:col-span-8 bg-slate-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8">
+        <h4 class="text-base font-bold text-white mb-1">Chamada para Parcerias, Convênios e Voluntariado</h4>
+        <p class="text-xs text-slate-400 mb-4">Preencha os dados abaixo para iniciar uma tratativa institucional com nossa equipe técnica.</p>
+        <form onsubmit="enviarParceria(event)" class="grid sm:grid-cols-2 gap-3 text-xs">
+          <input type="text" id="p-nome" required placeholder="Seu nome ou órgão/instituição" class="bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-teal-500" />
+          <input type="email" id="p-email" required placeholder="E-mail institucional" class="bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-teal-500" />
+          <select id="p-area" class="bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-slate-300 focus:outline-none focus:border-teal-500">
+            <option value="Parceria Institucional / Edital">Parceria Institucional / Edital (Lei 13.019)</option>
+            <option value="Solução Integrada de Realidade Virtual">Solução Integrada de Realidade Virtual</option>
+            <option value="Projetos Educacionais e Culturais">Projetos Educacionais e Culturais</option>
+            <option value="Voluntariado / Outros">Voluntariado / Outros Assuntos</option>
+          </select>
+          <button type="submit" class="bg-teal-600 hover:bg-teal-500 text-white font-bold rounded-xl px-5 py-3 transition cursor-pointer">
+            <i class="fa-solid fa-paper-plane mr-1.5"></i> Enviar Proposta de Parceria
+          </button>
+        </form>
       </div>
     </div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
       <p>© 2026 IASE — Instituto de Aprendizagem em Saúde, Educação, Cultura e Esportes. Todos os direitos reservados.</p>
       <div class="flex flex-wrap items-center gap-4">
-        <button onclick="openModal('privacidade')" class="hover:text-teal-400 underline cursor-pointer">Política de Privacidade (LGPD)</button>
-        <button onclick="openModal('cookies')" class="hover:text-teal-400 underline cursor-pointer">Política de Cookies</button>
+        <button onclick="openLegal('privacidade')" class="hover:text-teal-400 underline cursor-pointer">Política de Privacidade (LGPD)</button>
+        <button onclick="openLegal('cookies')" class="hover:text-teal-400 underline cursor-pointer">Política de Cookies</button>
         <span class="text-slate-600">|</span>
         <span class="text-slate-400">Engenharia Web & Infraestrutura: <strong class="text-teal-400">João Marcos</strong></span>
       </div>
     </div>
   </footer>
 
-  <!-- Modal LGPD (Privacidade e Cookies Auditados) -->
-  <div id="legal-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <!-- Modal Universal (Projetos & Documentos Legais) -->
+  <div id="info-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
       <div class="flex items-center justify-between pb-4 border-b border-slate-200">
-        <h3 id="modal-title" class="text-xl font-extrabold text-slate-900">Política de Privacidade</h3>
+        <h3 id="modal-title" class="text-xl font-extrabold text-slate-900">Título</h3>
         <button onclick="closeModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 cursor-pointer">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
       <div id="modal-body" class="py-5 text-xs sm:text-sm text-slate-600 space-y-4 leading-relaxed"></div>
-      <div class="pt-4 border-t border-slate-200 flex justify-end">
-        <button onclick="closeModal()" class="px-5 py-2 rounded-xl bg-blue-800 text-white text-xs font-bold cursor-pointer">Fechar Documento</button>
+      <div class="pt-4 border-t border-slate-200 flex justify-between items-center">
+        <a href="#contato" onclick="closeModal()" class="text-xs font-bold text-teal-700 hover:underline">Solicitar projeto completo para sua rede →</a>
+        <button onclick="closeModal()" class="px-5 py-2 rounded-xl bg-blue-800 text-white text-xs font-bold cursor-pointer">Fechar</button>
       </div>
     </div>
+  </div>
+
+  <!-- Aviso de Proteção de Código -->
+  <div id="shield-toast" class="hidden fixed top-24 right-6 z-50 bg-slate-900 text-white border border-teal-500/50 px-4 py-3 rounded-xl shadow-2xl text-xs flex items-center gap-2.5">
+    <i class="fa-solid fa-lock text-teal-400"></i>
+    <span>Conteúdo e arquitetura protegidos por direitos autorais.</span>
   </div>
 
   <!-- Banner Discreto LGPD -->
@@ -466,7 +695,7 @@
         <strong class="text-white block mb-1">Transparência e Privacidade (Lei nº 13.709/2018)</strong>
         Utilizamos apenas recursos estritamente necessários para segurança e métricas anônimas de acesso institucional.
         <div class="mt-3 flex items-center justify-between gap-2">
-          <button onclick="openModal('privacidade')" class="text-teal-400 underline cursor-pointer">Ler Política</button>
+          <button onclick="openLegal('privacidade')" class="text-teal-400 underline cursor-pointer">Ler Política</button>
           <button onclick="aceitarIASE()" class="bg-teal-600 hover:bg-teal-500 text-white font-bold px-4 py-1.5 rounded-lg transition cursor-pointer">Entendi e concordo</button>
         </div>
       </div>
@@ -474,31 +703,88 @@
   </div>
 
   <script>
-    const legalContent = {
-      privacidade: {
-        title: "Política de Privacidade — IASE (Conformidade LGPD)",
-        html: `
-          <p><strong>1. Controlador dos Dados:</strong> O <strong>IASE — Instituto de Aprendizagem em Saúde, Educação, Cultura e Esportes</strong>, inscrito no CNPJ sob o nº <strong>13.336.096/0001-05</strong>, com sede em SAUS, Quadra 01, Bloco M, Sala 901, Brasília/DF, atua como Controlador dos dados pessoais tratados neste portal, em estrita observância à Lei Geral de Proteção de Dados (Lei nº 13.709/2018) e ao Marco Regulatório das OSCs (Lei nº 13.019/2014).</p>
-          <p><strong>2. Finalidade e Base Legal:</strong> Este portal possui caráter estritamente institucional e de transparência pública. Eventuais dados enviados voluntariamente pelos canais oficiais (<em>contato@iasebr.org</em> e <em>consulta@iasebr.org</em>) são tratados exclusivamente para atendimento de demandas institucionais, parcerias ou editais (Art. 7º, I e V da LGPD).</p>
-          <p><strong>3. Direitos do Titular e Encarregado (DPO):</strong> O titular pode solicitar confirmação, acesso, correção ou eliminação de seus dados a qualquer momento pelo canal oficial de privacidade: <strong>consulta@iasebr.org</strong>.</p>
-        `
+    const projectDetails = {
+      financeira: {
+        title: "Educação Financeira — Autonomia e Protagonismo",
+        html: `<p><strong>Objetivo:</strong> Desenvolver competências de planejamento financeiro, consumo consciente e empreendedorismo em estudantes do Ensino Fundamental e Médio.</p>
+               <p><strong>Metodologia & Entregas:</strong> Kit pedagógico composto por livros paradidáticos ilustrados, jogos cooperativos de simulação orçamentária, caderno do educador e oficinas práticas alinhadas à BNCC.</p>`
       },
-      cookies: {
-        title: "Política de Cookies — IASE",
-        html: `
-          <p><strong>1. Uso Mínimo e Sem Rastreamento Comercial:</strong> Diferente de plataformas comerciais de terceiros, este portal não utiliza cookies publicitários, pixels de rastreamento invasivo ou compartilhamento de perfil de navegação.</p>
-          <p><strong>2. Armazenamento Técnico Local:</strong> Utilizamos exclusivamente registro local funcional (<em>localStorage</em>) para memorizar a ciência do usuário sobre este aviso de transparência e preferência de idioma (PT/EN/ES), além de telemetria agregada e anônima de desempenho.</p>
-        `
+      prevenir: {
+        title: "Prevenir, Conscientizar e Atuar — Saúde e Cidadania",
+        html: `<p><strong>Objetivo:</strong> Mobilizar comunidades escolares no combate às arboviroses (Aedes aegypti) unindo ciência prática, vigilância cidadã e tecnologia.</p>
+               <p><strong>Metodologia & Entregas:</strong> Unidade móvel itinerante equipada com microscópios, jogos educativos e experiências em Realidade Aumentada que demonstram o ciclo do vetor e medidas preventivas.</p>`
+      },
+      brincar: {
+        title: "Brincar e Aprender — Iniciação Científica na Infância",
+        html: `<p><strong>Objetivo:</strong> Despertar a curiosidade científica e a criatividade na Educação Infantil e anos iniciais por meio da experimentação lúdica.</p>
+               <p><strong>Metodologia & Entregas:</strong> Estações de descoberta, kits de experimentação segura, arte-educação e formação continuada para docentes da rede pública.</p>`
+      },
+      sinalverde: {
+        title: "Sinal Verde — Educação para o Trânsito",
+        html: `<p><strong>Objetivo:</strong> Formar pedestres, ciclistas e futuros condutores conscientes desde a infância, reduzindo sinistros e promovendo empatia no espaço urbano.</p>
+               <p><strong>Metodologia & Entregas:</strong> Circuitos viários lúdicos, revistas de atividades, jogos de tabuleiro e vivências práticas com sinalização real.</p>`
+      },
+      educacao3d: {
+        title: "Educação 3D — Cultura Maker na Escola Pública",
+        html: `<p><strong>Objetivo:</strong> Democratizar o acesso à prototipagem rápida e manufatura aditiva nas escolas públicas.</p>
+               <p><strong>Metodologia & Entregas:</strong> Implantação de laboratórios de impressão 3D, capacitação docente em modelagem tridimensional e desenvolvimento de objetos pedagógicos interdisciplinares.</p>`
+      },
+      circular: {
+        title: "Educar para Circular — Mobilidade Urbana Sustentável",
+        html: `<p><strong>Objetivo:</strong> Promover cidadania, respeito às normas de circulação e convivência segura entre diferentes modais de transporte.</p>
+               <p><strong>Metodologia & Entregas:</strong> Projetos interdisciplinares, campanhas educativas protagonizadas pelos alunos e guias metodológicos para escolas.</p>`
+      },
+      rv: {
+        title: "Realidade Virtual e Aumentada — Imersão Pedagógica",
+        html: `<p><strong>Objetivo:</strong> Transformar o processo de ensino-aprendizagem por meio de ambientes virtuais tridimensionais interativos.</p>
+               <p><strong>Metodologia & Entregas:</strong> Óculos de Realidade Virtual homologados, conteúdos imersivos em história, ciências, cultura, trânsito e turismo pedagógico com gestão centralizada (MDM).</p>`
+      },
+      indigenas: {
+        title: "Saberes Culturais Indígenas — Diversidade e Memória",
+        html: `<p><strong>Objetivo:</strong> Valorizar e difundir as culturas, línguas e modos de vida dos povos originários do Brasil.</p>
+               <p><strong>Metodologia & Entregas:</strong> Materiais paradidáticos, registros audiovisuais e atividades pedagógicas construídas em diálogo direto com lideranças e educadores indígenas.</p>`
       }
     };
 
-    function openModal(type) {
+    const legalContent = {
+      privacidade: {
+        title: "Política de Privacidade — IASE (Conformidade LGPD)",
+        html: `<p><strong>1. Controlador dos Dados:</strong> O <strong>IASE — Instituto de Aprendizagem em Saúde, Educação, Cultura e Esportes</strong>, inscrito no CNPJ sob o nº <strong>13.336.096/0001-05</strong>, com sede em SAUS, Quadra 01, Bloco M, Sala 901, Brasília/DF, atua como Controlador dos dados pessoais tratados neste portal, em estrita observância à Lei Geral de Proteção de Dados (Lei nº 13.709/2018) e ao Marco Regulatório das OSCs (Lei nº 13.019/2014).</p>
+               <p><strong>2. Finalidade e Base Legal:</strong> Este portal possui caráter estritamente institucional e de transparência pública. Eventuais dados enviados voluntariamente pelos canais oficiais (<em>contato@iasebr.org</em> e <em>consulta@iasebr.org</em>) são tratados exclusivamente para atendimento de demandas institucionais, parcerias ou editais (Art. 7º, I e V da LGPD).</p>
+               <p><strong>3. Direitos do Titular e Encarregado (DPO):</strong> O titular pode solicitar confirmação, acesso, correção ou eliminação de seus dados a qualquer momento pelo canal oficial: <strong>consulta@iasebr.org</strong>.</p>`
+      },
+      cookies: {
+        title: "Política de Cookies — IASE",
+        html: `<p><strong>1. Uso Mínimo e Sem Rastreamento Comercial:</strong> Este portal não utiliza cookies publicitários, pixels de rastreamento invasivo ou compartilhamento de perfil de navegação com terceiros.</p>
+               <p><strong>2. Armazenamento Técnico Local:</strong> Utilizamos exclusivamente registro local funcional (<em>localStorage</em>) para memorizar a ciência do usuário sobre este aviso de transparência e preferência de idioma (PT/EN/ES), além de telemetria agregada e anônima de desempenho.</p>`
+      },
+      estatuto: {
+        title: "Estatuto Social e Atas Constitutivas — Lei nº 13.019/2014",
+        html: `<p>O <strong>IASE</strong> disponibiliza aos órgãos de controle, parceiros públicos e cidadãos o acesso integral ao seu Estatuto Social consolidado, atas de eleição da diretoria e certidões de regularidade fiscal e cadastral.</p>
+               <p>Para solicitação de cópia autenticada ou diligência de edital, utilize o canal institucional <strong>consulta@iasebr.org</strong>.</p>`
+      },
+      editais: {
+        title: "Editais, Chamamentos Públicos e Termos de Colaboração",
+        html: `<p>Repositório oficial para publicação de termos de fomento, termos de colaboração, acordos de cooperação e editais de seleção de fornecedores e equipes técnicas em conformidade com o Marco Regulatório das OSCs.</p>`
+      },
+      contas: {
+        title: "Relatórios de Atividades e Prestação de Contas",
+        html: `<p>Compromisso permanente com a transparência ativa: demonstrações contábeis, relatórios anuais de execução de objeto e indicadores de impacto social dos projetos executados pelo IASE.</p>`
+      }
+    };
+
+    function openProject(key) {
+      document.getElementById('modal-title').innerText = projectDetails[key].title;
+      document.getElementById('modal-body').innerHTML = projectDetails[key].html;
+      document.getElementById('info-modal').classList.remove('hidden');
+    }
+    function openLegal(type) {
       document.getElementById('modal-title').innerText = legalContent[type].title;
       document.getElementById('modal-body').innerHTML = legalContent[type].html;
-      document.getElementById('legal-modal').classList.remove('hidden');
+      document.getElementById('info-modal').classList.remove('hidden');
     }
     function closeModal() {
-      document.getElementById('legal-modal').classList.add('hidden');
+      document.getElementById('info-modal').classList.add('hidden');
     }
     function aceitarIASE() {
       localStorage.setItem('iase_lgpd_ok', '1');
@@ -510,30 +796,48 @@
       }
     })();
 
+    function enviarParceria(e) {
+      e.preventDefault();
+      const nome = document.getElementById('p-nome').value;
+      const email = document.getElementById('p-email').value;
+      const area = document.getElementById('p-area').value;
+      const subject = encodeURIComponent(`Proposta de Parceria (${area}) — ${nome}`);
+      const body = encodeURIComponent(`Instituição/Nome: ${nome}\nE-mail de retorno: ${email}\nÁrea de Interesse: ${area}\n\nOlá equipe IASE, gostaria de conversar sobre uma parceria institucional.`);
+      window.location.href = `mailto:contato@iasebr.org?subject=${subject}&body=${body}`;
+    }
+
     const translations = {
-      PT: {
-        badge: "Inovação em Educação, Saúde, Cultura e Esportes",
-        title: "Aprender nunca foi tão imersivo. Experiências que transformam futuros.",
-      },
-      EN: {
-        badge: "Innovation in Education, Health, Culture and Sports",
-        title: "Learning has never been so immersive. Experiences that transform futures.",
-      },
-      ES: {
-        badge: "Innovación en Educación, Salud, Cultura y Deportes",
-        title: "Aprender nunca ha sido tan inmersivo. Experiencias que transforman futuros.",
-      }
+      PT: { badge: "Inovação em Educação, Saúde, Cultura e Esportes", title: "Aprender nunca foi tão imersivo. Experiências que transformam futuros." },
+      EN: { badge: "Innovation in Education, Health, Culture and Sports", title: "Learning has never been so immersive. Experiences that transform futures." },
+      ES: { badge: "Innovación en Educación, Salud, Cultura y Deportes", title: "Aprender nunca ha sido tan inmersivo. Experiencias que transforman futuros." }
     };
     function setLang(lang) {
       document.getElementById('hero-badge').innerText = translations[lang].badge;
       document.getElementById('hero-title').innerText = translations[lang].title;
       ['PT','EN','ES'].forEach(l => {
         const b = document.getElementById('btn-' + l);
-        b.className = l === lang
-          ? "px-1.5 py-0.5 rounded bg-teal-600 text-white text-[11px]"
-          : "px-1.5 py-0.5 rounded hover:bg-slate-800 text-slate-400 text-[11px]";
+        b.className = l === lang ? "px-1.5 py-0.5 rounded bg-teal-600 text-white text-[11px] cursor-pointer" : "px-1.5 py-0.5 rounded hover:bg-slate-800 text-slate-400 text-[11px] cursor-pointer";
       });
     }
+
+    // Sistema Anti-Cópia e Proteção de Código-Fonte
+    function showShieldToast() {
+      const t = document.getElementById('shield-toast');
+      t.classList.remove('hidden');
+      clearTimeout(window._shieldTimer);
+      window._shieldTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+    document.addEventListener('contextmenu', e => { e.preventDefault(); showShieldToast(); });
+    document.addEventListener('keydown', e => {
+      if (
+        e.key === 'F12' ||
+        (e.ctrlKey && e.shiftKey && ['I', 'J', 'C', 'i', 'j', 'c'].includes(e.key)) ||
+        (e.ctrlKey && ['u', 'U', 's', 'S', 'c', 'C'].includes(e.key) && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName))
+      ) {
+        e.preventDefault();
+        showShieldToast();
+      }
+    });
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
